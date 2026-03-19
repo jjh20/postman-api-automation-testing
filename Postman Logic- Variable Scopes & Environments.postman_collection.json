@@ -1,0 +1,155 @@
+{
+  "info": {
+    "_postman_id": "a8fe9875-6ca2-47db-b3bc-09453bcf9555",
+    "name": "Postman Logic: Variable Scopes & Environments",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47177098",
+    "_collection_link": "https://go.postman.co/collection/47177098-a8fe9875-6ca2-47db-b3bc-09453bcf9555?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Buscar ID por Nombre",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();\r",
+              "\r",
+              "// Test 1: Status Code\r",
+              "pm.test(\"Status is 200\", () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Test 2: Validar el ID que la API te está enviando (15841)\r",
+              "pm.test(\"ID del primer trago es 15841\", () => {\r",
+              "    const firstID = jsonData.drinks[0].idDrink;\r",
+              "    pm.expect(firstID).to.eql(\"15841\");\r",
+              "});\r",
+              "\r",
+              "// Test 3: Validar el nombre\r",
+              "pm.test(\"Nombre incluye mojito\", () => {\r",
+              "    const name = jsonData.drinks[0].strDrink.toLowerCase();\r",
+              "    pm.expect(name).to.include(\"mojito\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://www.thecocktaildb.com/api/json/v1/1/search.php?s={{coctel}}",
+          "protocol": "https",
+          "host": [
+            "www",
+            "thecocktaildb",
+            "com"
+          ],
+          "path": [
+            "api",
+            "json",
+            "v1",
+            "1",
+            "search.php"
+          ],
+          "query": [
+            {
+              "key": "s",
+              "value": "{{coctel}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Prueba de Conexión Variable",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://{{url_base}}/api/json/v1/1/list.php?c=list",
+          "protocol": "https",
+          "host": [
+            "{{url_base}}"
+          ],
+          "path": [
+            "api",
+            "json",
+            "v1",
+            "1",
+            "list.php"
+          ],
+          "query": [
+            {
+              "key": "c",
+              "value": "list"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Test de Categoría Automatizado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Status code es 200\", () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El primer ID es el del Mojito Clásico (11000)\", () => {\r",
+              "    // Al buscar con \"M\" mayúscula, el primero suele ser el 11000\r",
+              "    const firstID = jsonData.drinks[0].idDrink;\r",
+              "    pm.expect(firstID).to.eql(\"11000\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El nombre contiene Mojito\", () => {\r",
+              "    const name = jsonData.drinks[0].strDrink;\r",
+              "    pm.expect(name).to.include(\"Mojito\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://{{url_base}}/api/json/v1/1/filter.php?c={{categoria_filtro}}",
+          "protocol": "https",
+          "host": [
+            "{{url_base}}"
+          ],
+          "path": [
+            "api",
+            "json",
+            "v1",
+            "1",
+            "filter.php"
+          ],
+          "query": [
+            {
+              "key": "c",
+              "value": "{{categoria_filtro}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
